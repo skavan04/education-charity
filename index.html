@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educate Lanka Foundation | Empowering Sri Lankan Youth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* A light grey background */
+        }
+        /* Custom animation for fade-in effect */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        /* Custom class for the active nav link */
+        .nav-link-active {
+            color: #2563eb; /* A distinct blue for active state */
+            font-weight: 600;
+            position: relative;
+        }
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #2563eb;
+        }
+        /* Style for the mobile menu */
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.hidden {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/90 backdrop-blur-lg shadow-sm sticky top-0 z-50 w-full">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-blue-600">
+                <i class="fas fa-graduation-cap mr-2"></i>EducateLanka
+            </a>
+            <div class="hidden lg:flex items-center space-x-6">
+                <a href="#home" class="nav-link text-gray-600 hover:text-blue-600 transition duration-300 nav-link-active" onclick="showPage('home', this)">Home</a>
+                <a href="#about" class="nav-link text-gray-600 hover:text-blue-600 transition duration-300" onclick="showPage('about', this)">About Us</a>
+                <a href="#programs" class="nav-link text-gray-600 hover:text-blue-600 transition duration-300" onclick="showPage('programs', this)">Programs</a>
+                <a href="#resources" class="nav-link text-gray-600 hover:text-blue-600 transition duration-300" onclick="showPage('resources', this)">Resources</a>
+                <a href="#volunteer" class="nav-link text-gray-600 hover:text-blue-600 transition duration-300" onclick="showPage('volunteer', this)">Volunteer</a>
+                <a href="#blog" class="nav-link text-gray-600 hover:text-blue-600 transition duration-300" onclick="showPage('blog', this)">Blog</a>
+                <a href="#contact" class="nav-link text-gray-600 hover:text-blue-600 transition duration-300" onclick="showPage('contact', this)">Contact</a>
+            </div>
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="#donate" onclick="showPage('donate', this)" class="bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg shadow-md hover:bg-blue-700 transition transform hover:scale-105 duration-300">
+                    <i class="fas fa-heart mr-2"></i>Donate
+                </a>
+                <a href="#portal" onclick="showPage('portal', this)" class="bg-green-500 text-white font-semibold px-5 py-2 rounded-lg shadow-md hover:bg-green-600 transition transform hover:scale-105 duration-300">
+                    <i class="fas fa-user-graduate mr-2"></i>Student Portal
+                </a>
+            </div>
+            <div class="lg:hidden">
+                <button id="menu-btn" class="text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu hidden fixed top-0 right-0 h-full w-64 bg-white shadow-xl z-50 p-6 lg:hidden">
+            <button id="close-btn" class="absolute top-4 right-4 text-gray-700 focus:outline-none">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <div class="flex flex-col space-y-6 mt-10">
+                <a href="#home" class="mobile-nav-link text-gray-700 hover:text-blue-600" onclick="showPage('home', this); closeMenu();">Home</a>
+                <a href="#about" class="mobile-nav-link text-gray-700 hover:text-blue-600" onclick="showPage('about', this); closeMenu();">About Us</a>
+                <a href="#programs" class="mobile-nav-link text-gray-700 hover:text-blue-600" onclick="showPage('programs', this); closeMenu();">Programs</a>
+                <a href="#resources" class="mobile-nav-link text-gray-700 hover:text-blue-600" onclick="showPage('resources', this); closeMenu();">Resources</a>
+                <a href="#volunteer" class="mobile-nav-link text-gray-700 hover:text-blue-600" onclick="showPage('volunteer', this); closeMenu();">Volunteer</a>
+                <a href="#blog" class="mobile-nav-link text-gray-700 hover:text-blue-600" onclick="showPage('blog', this); closeMenu();">Blog</a>
+                <a href="#contact" class="mobile-nav-link text-gray-700 hover:text-blue-600" onclick="showPage('contact', this); closeMenu();">Contact</a>
+                <a href="#donate" class="bg-blue-600 text-white text-center font-semibold mt-4 px-5 py-2 rounded-lg" onclick="showPage('donate', this); closeMenu();">Donate</a>
+                <a href="#portal" class="bg-green-500 text-white text-center font-semibold mt-2 px-5 py-2 rounded-lg" onclick="showPage('portal', this); closeMenu();">Student Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        
+        <!-- Home Page -->
+        <section id="home" class="page min-h-screen">
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                <img src="https://placehold.co/1200x600/3b82f6/ffffff?text=Empowering+Sri+Lankan+Futures" alt="Sri Lankan students in a classroom" class="w-full h-[60vh] object-cover">
+                <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-center p-4">
+                    <div class="fade-in">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">Lighting the Path to Knowledge</h1>
+                        <p class="text-lg md:text-xl text-white mt-4 max-w-3xl mx-auto">We are dedicated to providing free, quality education in English, ICT, and career skills to empower the youth of Sri Lanka.</p>
+                        <a href="#programs" onclick="showPage('programs', this)" class="mt-8 inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transition transform hover:scale-105 duration-300">Discover Our Programs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact Dashboard -->
+            <div class="mt-16 text-center fade-in">
+                 <h2 class="text-3xl font-bold text-gray-800 mb-2">Our Impact in Numbers</h2>
+                 <p class="text-gray-600 max-w-2xl mx-auto mb-10">We believe in transparency and results. Here's a look at what we've achieved together.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                     <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                         <i class="fas fa-user-graduate text-5xl text-blue-500 mb-4"></i>
+                         <h3 class="text-5xl font-extrabold text-gray-800" data-target="1250">0</h3>
+                         <p class="text-gray-600 mt-2 text-lg">Students Trained</p>
+                     </div>
+                     <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                         <i class="fas fa-hands-helping text-5xl text-green-500 mb-4"></i>
+                         <h3 class="text-5xl font-extrabold text-gray-800" data-target="280">0</h3>
+                         <p class="text-gray-600 mt-2 text-lg">Active Volunteers</p>
+                     </div>
+                     <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                         <i class="fas fa-award text-5xl text-yellow-500 mb-4"></i>
+                         <h3 class="text-5xl font-extrabold text-gray-800" data-target="75">0</h3>
+                         <p class="text-gray-600 mt-2 text-lg">Scholarships Awarded</p>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- About Us Page -->
+        <section id="about" class="page hidden min-h-screen fade-in">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-extrabold text-gray-800">Our Story</h1>
+                <p class="text-lg text-gray-600 mt-2 max-w-3xl mx-auto">From a small idea to a nationwide movement for educational equity.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://placehold.co/600x400/a5b4fc/ffffff?text=Our+Journey" alt="Founders of the charity" class="rounded-2xl shadow-xl w-full">
+                </div>
+                <div class="text-gray-700 text-lg space-y-4">
+                    <p>EducateLanka was born from a shared dream among a group of friends who believed that every child in Sri Lanka, regardless of their background, deserves access to quality education that prepares them for the future.</p>
+                    <p>We started in a small community center with a handful of students and a passion for teaching. Today, we've grown into a trusted organization, connecting dedicated volunteers and generous donors with thousands of aspiring students across the island.</p>
+                    <p class="font-semibold text-gray-800">Our mission is to bridge the educational gap by providing essential skills in English, Information & Communication Technology (ICT), and career development, fostering a generation of confident and capable leaders.</p>
+                </div>
+            </div>
+            
+            <div class="mt-20">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-10">Meet Our Team</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Team Member Card -->
+                    <div class="text-center bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                        <img src="https://placehold.co/200x200/e0e7ff/374151?text=Project\nManager" alt="Team Member 1" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg">
+                        <h3 class="font-bold text-xl text-gray-900">Clefmael Zephyr</h3>
+                        <p class="text-blue-600">Manager & Chatbot Developer</p>
+                        <p class="text-gray-500 mt-2 text-sm">"Education is the most powerful weapon which you can use to change the world."</p>
+                    </div>
+                     <!-- Team Member Card -->
+                    <div class="text-center bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                        <img src="https://placehold.co/200x200/c7d2fe/374151?text=Developer" alt="Team Member 2" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg">
+                        <h3 class="font-bold text-xl text-gray-900">Saleeph Touré</h3>
+                        <p class="text-blue-600">Assistant Developer</p>
+                        <p class="text-gray-500 mt-2 text-sm">"Passionate about creating impactful learning experiences for our students."</p>
+                    </div>
+                     <!-- Team Member Card -->
+                    <div class="text-center bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                        <img src="https://placehold.co/200x200/bfdbfe/374151?text=Developer" alt="Team Member 3" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg">
+                        <h3 class="font-bold text-xl text-gray-900">Kavan Shah</h3>
+                        <p class="text-blue-600">Frontend Developer</p>
+                        <p class="text-gray-500 mt-2 text-sm">"Connecting kind hearts with deserving minds is my greatest joy."</p>
+                    </div>
+                     <!-- Team Member Card -->
+                    <div class="text-center bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                        <img src="https://placehold.co/200x200/93c5fd/374151?text=Developer" alt="Team Member 4" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg">
+                        <h3 class="font-bold text-xl text-gray-900">Jason Sanchez</h3>
+                        <p class="text-blue-600">Backend Developer</p>
+                        <p class="text-gray-500 mt-2 text-sm">"Leveraging technology to make education accessible to all."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Page -->
+        <section id="programs" class="page hidden min-h-screen fade-in">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-extrabold text-gray-800">Our Educational Programs</h1>
+                <p class="text-lg text-gray-600 mt-2 max-w-3xl mx-auto">We offer a range of free courses and workshops designed to equip students with future-ready skills.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Program Card -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/400x250/60a5fa/ffffff?text=English+For+All" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">English for All</h3>
+                        <p class="text-gray-600 mb-4">From conversational basics to advanced grammar, our English classes open doors to global opportunities.</p>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-sm font-semibold mr-2 px-2.5 py-0.5 rounded-full">Weekly Classes</span>
+                    </div>
+                </div>
+                <!-- Program Card -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/400x250/34d399/ffffff?text=Digital+Literacy" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">ICT & Digital Literacy</h3>
+                        <p class="text-gray-600 mb-4">Master essential computer skills, from Microsoft Office to graphic design and introductory coding.</p>
+                        <span class="inline-block bg-green-100 text-green-800 text-sm font-semibold mr-2 px-2.5 py-0.5 rounded-full">Workshops</span>
+                    </div>
+                </div>
+                <!-- Program Card -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/400x250/fbbf24/ffffff?text=Career+Guidance" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Career Guidance Corner</h3>
+                        <p class="text-gray-600 mb-4">Guidance on higher education paths, vocational training, and landing a great job in the modern workforce.</p>
+                        <span class="inline-block bg-yellow-100 text-yellow-800 text-sm font-semibold mr-2 px-2.5 py-0.5 rounded-full">Seminars</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Page -->
+        <section id="resources" class="page hidden min-h-screen fade-in">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-extrabold text-gray-800">Free Learning Hub</h1>
+                <p class="text-lg text-gray-600 mt-2 max-w-3xl mx-auto">Access a curated collection of study materials to support your learning journey.</p>
+            </div>
+            <div class="space-y-10">
+                <!-- Resource Category -->
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 border-l-4 border-blue-500 pl-4">Past Papers & Exam Guides</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="#" class="resource-card block bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:border-blue-500 border-2 border-transparent transition-all duration-300">
+                            <i class="fas fa-file-pdf text-3xl text-red-500 mb-3"></i>
+                            <h4 class="font-semibold text-gray-900">G.C.E. O/L Mathematics</h4>
+                            <p class="text-sm text-gray-500">2020 - 2023 Papers</p>
+                        </a>
+                        <a href="#" class="resource-card block bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:border-blue-500 border-2 border-transparent transition-all duration-300">
+                           <i class="fas fa-file-pdf text-3xl text-red-500 mb-3"></i>
+                            <h4 class="font-semibold text-gray-900">G.C.E. O/L Science</h4>
+                            <p class="text-sm text-gray-500">2020 - 2023 Papers</p>
+                        </a>
+                        <a href="#" class="resource-card block bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:border-blue-500 border-2 border-transparent transition-all duration-300">
+                            <i class="fas fa-file-pdf text-3xl text-red-500 mb-3"></i>
+                            <h4 class="font-semibold text-gray-900">G.C.E. A/L Combined Maths</h4>
+                            <p class="text-sm text-gray-500">Model Papers</p>
+                        </a>
+                        <a href="#" class="resource-card block bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:border-blue-500 border-2 border-transparent transition-all duration-300">
+                            <i class="fas fa-file-pdf text-3xl text-red-500 mb-3"></i>
+                            <h4 class="font-semibold text-gray-900">Grade 5 Scholarship</h4>
+                            <p class="text-sm text-gray-500">Past Papers</p>
+                        </a>
+                    </div>
+                </div>
+                 <!-- Resource Category -->
+                 <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4 border-l-4 border-green-500 pl-4">E-Books & Notes</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <a href="#" class="resource-card block bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:border-green-500 border-2 border-transparent transition-all duration-300">
+                            <i class="fas fa-book-open text-3xl text-green-500 mb-3"></i>
+                            <h4 class="font-semibold text-gray-900">Spoken English Guide</h4>
+                            <p class="text-sm text-gray-500">Beginner to Intermediate</p>
+                        </a>
+                        <a href="#" class="resource-card block bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:border-green-500 border-2 border-transparent transition-all duration-300">
+                            <i class="fas fa-book-open text-3xl text-green-500 mb-3"></i>
+                            <h4 class="font-semibold text-gray-900">Intro to Python</h4>
+                            <p class="text-sm text-gray-500">Programming E-Book</p>
+                        </a>
+                        <a href="#" class="resource-card block bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:border-green-500 border-2 border-transparent transition-all duration-300">
+                            <i class="fas fa-book-open text-3xl text-green-500 mb-3"></i>
+                            <h4 class="font-semibold text-gray-900">Graphic Design Basics</h4>
+                            <p class="text-sm text-gray-500">Notes & Tutorials</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Page -->
+        <section id="volunteer" class="page hidden min-h-screen fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-left">
+                    <h1 class="text-4xl font-extrabold text-gray-800">Join Our Mission</h1>
+                    <p class="text-lg text-gray-600 mt-4">Your time and skills can change lives. Whether you're a teacher, a professional, or a student, you can make a meaningful impact by volunteering with us.</p>
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-start">
+                            <i class="fas fa-chalkboard-teacher text-2xl text-blue-500 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="font-semibold text-xl text-gray-800">Teach a Class</h3>
+                                <p class="text-gray-600">Share your knowledge in English, IT, or other subjects.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-universal-access text-2xl text-green-500 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="font-semibold text-xl text-gray-800">Mentor a Student</h3>
+                                <p class="text-gray-600">Provide one-on-one guidance and support.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-cogs text-2xl text-yellow-500 mt-1 mr-4"></i>
+                            <div>
+                                <h3 class="font-semibold text-xl text-gray-800">Help with Operations</h3>
+                                <p class="text-gray-600">Assist with content creation, event planning, and more.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-2xl border">
+                    <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Volunteer Registration</h2>
+                    <form id="volunteer-form">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 font-medium mb-1">Full Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 font-medium mb-1">Email Address</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="area" class="block text-gray-700 font-medium mb-1">Area of Interest</label>
+                            <select id="area" name="area" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>Teaching English</option>
+                                <option>Teaching ICT</option>
+                                <option>Mentorship</option>
+                                <option>Content Creation</option>
+                                <option>Event Support</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-gray-700 font-medium mb-1">Why do you want to volunteer? (Optional)</label>
+                            <textarea id="message" name="message" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-300">Become a Volunteer</button>
+                    </form>
+                    <div id="volunteer-success" class="hidden mt-4 text-center p-4 bg-green-100 text-green-800 rounded-lg">
+                        Thank you! We've received your application and will be in touch soon.
+                   </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donate Page -->
+        <section id="donate" class="page hidden min-h-screen fade-in">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl font-extrabold text-gray-800">Support Our Cause</h1>
+                <p class="text-lg text-gray-600 mt-4">Your generous donation empowers us to provide free educational resources and classes to hundreds of students. Every contribution, big or small, makes a real difference.</p>
+            </div>
+            <div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-2xl shadow-2xl border">
+                <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">Make a Secure Donation</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <button class="donation-amount border-2 border-gray-300 text-lg font-semibold py-4 rounded-lg hover:bg-blue-100 hover:border-blue-500 transition-colors">Rs 1,000</button>
+                    <button class="donation-amount border-2 border-gray-300 text-lg font-semibold py-4 rounded-lg hover:bg-blue-100 hover:border-blue-500 transition-colors">Rs 2,500</button>
+                    <button class="donation-amount border-2 border-gray-300 text-lg font-semibold py-4 rounded-lg bg-blue-100 border-blue-500">Rs 5,000</button>
+                    <button class="donation-amount border-2 border-gray-300 text-lg font-semibold py-4 rounded-lg hover:bg-blue-100 hover:border-blue-500 transition-colors">Other</button>
+                </div>
+                <div class="mb-6">
+                    <label for="custom-amount" class="sr-only">Custom Amount</label>
+                    <input type="number" id="custom-amount" placeholder="Enter custom amount (LKR)" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-lg">
+                </div>
+
+                <p class="text-center text-gray-600 mb-4">Choose a payment method:</p>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <button class="w-full flex-1 bg-yellow-400 text-white font-bold py-3 px-4 rounded-lg hover:bg-yellow-500 transition-all transform hover:scale-105"><i class="fab fa-paypal mr-2"></i> PayPal</button>
+                    <button class="w-full flex-1 bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 transition-all transform hover:scale-105"><i class="fab fa-stripe-s mr-2"></i> Stripe</button>
+                    <button class="w-full flex-1 bg-green-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-600 transition-all transform hover:scale-105"><i class="fas fa-credit-card mr-2"></i> PayHere</button>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 text-center"><i class="fas fa-lock mr-1"></i> Your transaction is safe and secure.</p>
+            </div>
+        </section>
+
+        <!-- Student Portal Page -->
+        <section id="portal" class="page hidden min-h-screen fade-in">
+            <div class="max-w-md mx-auto bg-white p-8 mt-10 rounded-2xl shadow-2xl border">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">Student Portal</h2>
+                <p class="text-center text-gray-500 mb-8">Login to access classes, resources, and more.</p>
+                <form>
+                    <div class="mb-4">
+                        <label for="student-email" class="block text-gray-700 font-medium mb-1">Email or Student ID</label>
+                        <input type="text" id="student-email" name="student-email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="student-password" class="block text-gray-700 font-medium mb-1">Password</label>
+                        <input type="password" id="student-password" name="student-password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-green-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-600 transition duration-300">Login</button>
+                    <p class="text-center text-sm text-gray-600 mt-4">
+                         Don't have an account? <a href="#" class="font-medium text-blue-600 hover:underline">Register for free classes</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Blog Page -->
+        <section id="blog" class="page hidden min-h-screen fade-in">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-extrabold text-gray-800">News & Success Stories</h1>
+                <p class="text-lg text-gray-600 mt-2 max-w-3xl mx-auto">Stay updated with our latest projects, events, and inspiring stories from our community.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post Card -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/400x250/818cf8/ffffff?text=Community+Event" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-2">October 15, 2025</p>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Successful Career Guidance Seminar in Kandy</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">Over 200 students attended our latest career guidance seminar, featuring top industry professionals...</p>
+                        <a href="#" class="font-semibold text-blue-600 hover:underline">Read More &rarr;</a>
+                    </div>
+                </div>
+                 <!-- Blog Post Card -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/400x250/f472b6/ffffff?text=Success+Story" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-2">September 28, 2025</p>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">From Our Classroom to a Top Tech Company</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">Meet Anusha, a former student from our ICT program who just landed her dream job as a software developer...</p>
+                        <a href="#" class="font-semibold text-blue-600 hover:underline">Read More &rarr;</a>
+                    </div>
+                </div>
+                 <!-- Blog Post Card -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300">
+                    <img src="https://placehold.co/400x250/fb923c/ffffff?text=New+Program" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <p class="text-sm text-gray-500 mb-2">September 10, 2025</p>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Launching Our New "English for Tourism" Course</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">We are excited to announce a new specialized course designed to help students excel in the tourism industry...</p>
+                        <a href="#" class="font-semibold text-blue-600 hover:underline">Read More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page hidden min-h-screen fade-in">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-extrabold text-gray-800">Get in Touch</h1>
+                <p class="text-lg text-gray-600 mt-2 max-w-3xl mx-auto">We'd love to hear from you! Whether you have a question, a suggestion, or want to partner with us, feel free to reach out.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                 <div class="lg:col-span-2 bg-white p-8 rounded-2xl shadow-2xl border">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h2>
+                    <form id="contact-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="contact-name" class="block text-gray-700 font-medium mb-1">Full Name</label>
+                                <input type="text" id="contact-name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-gray-700 font-medium mb-1">Email Address</label>
+                                <input type="email" id="contact-email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="contact-message" class="block text-gray-700 font-medium mb-1">Your Message</label>
+                            <textarea id="contact-message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full md:w-auto bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition duration-300">Send Message</button>
+                    </form>
+                    <div id="contact-success" class="hidden mt-4 text-center p-4 bg-green-100 text-green-800 rounded-lg">
+                        Thank you for your message! We will get back to you shortly.
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border">
+                        <i class="fas fa-envelope text-3xl text-blue-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">Email Us</h3>
+                        <a href="mailto:info@educatelanka.org" class="text-gray-600 hover:text-blue-600 transition">info@educatelanka.org</a>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border">
+                        <i class="fab fa-whatsapp text-3xl text-green-500 mb-3"></i>
+                        <h3 class="text-xl font-semibold text-gray-800">WhatsApp</h3>
+                        <a href="https://wa.me/94771234567" target="_blank" class="text-gray-600 hover:text-green-600 transition">
+                            +94 77 123 4567
+                        </a>
+                     </div>
+                      <div class="bg-white p-6 rounded-2xl shadow-xl border">
+                         <i class="fas fa-map-marker-alt text-3xl text-red-500 mb-3"></i>
+                         <h3 class="text-xl font-semibold text-gray-800">Our Office</h3>
+                         <p class="text-gray-600">123, Education Lane,<br>Colombo 07, Sri Lanka</p>
+                     </div>
+                 </div>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-graduation-cap mr-2"></i>EducateLanka</h3>
+                    <p class="text-gray-400">Empowering Sri Lanka's future through free and accessible education.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" onclick="showPage('about', this)" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#programs" onclick="showPage('programs', this)" class="text-gray-400 hover:text-white">Programs</a></li>
+                        <li><a href="#volunteer" onclick="showPage('volunteer', this)" class="text-gray-400 hover:text-white">Get Involved</a>  </li>
+                        <li><a href="#blog" onclick="showPage('blog', this)" class="text-gray-400 hover:text-white">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i> info@educatelanka.org</li>
+                        <li><i class="fas fa-phone mr-2"></i> +94 11 234 5678</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Colombo, Sri Lanka</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white text-2xl"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-500 text-sm">
+                &copy; 2025 EducateLanka Foundation. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function showPage(pageId, clickedLink) 
+        {
+            // Hide all pages
+            pages.forEach(page => 
+            {
+                page.classList.add('hidden');
+            });
+
+            // Show the selected page
+            const activePage = document.getElementById(pageId);
+            if (activePage) 
+            {
+                activePage.classList.remove('hidden');
+                 // Trigger fade-in animation
+                activePage.classList.remove('fade-in');
+                void activePage.offsetWidth; // Trigger reflow
+                activePage.classList.add('fade-in');
+            }
+
+            // Update active nav link style for desktop
+            navLinks.forEach(link => 
+            {
+                link.classList.remove('nav-link-active');
+            });
+            const desktopLink = document.querySelector(`.nav-link[href="#${pageId}"]`);
+            if (desktopLink) 
+            {
+                desktopLink.classList.add('nav-link-active');
+            }
+            
+            window.scrollTo(0, 0); // Scroll to top on page change
+        }
+
+        // Handle mobile menu toggle
+        menuBtn.addEventListener('click', () => 
+        {
+            mobileMenu.classList.remove('hidden');
+        });
+        closeBtn.addEventListener('click', () => 
+        {
+             mobileMenu.classList.add('hidden');
+        });
+        function closeMenu() 
+        {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Animated counters
+        const counters = document.querySelectorAll('[data-target]');
+        const speed = 200; // The lower the number, the faster the count
+
+        const animateCounters = () => 
+        {
+            counters.forEach(counter => 
+            {
+                const updateCount = () => 
+                {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+
+                    const inc = Math.ceil(target / speed);
+
+                    if (count < target) 
+                    {
+                        counter.innerText = count + inc;
+                        setTimeout(updateCount, 10);
+                    } 
+                    else 
+                    {
+                        counter.innerText = target.toLocaleString(); // Add commas for thousands
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Use Intersection Observer to trigger animation when section is visible
+        const observer = new IntersectionObserver((entries) => 
+        {
+            entries.forEach(entry => 
+            {
+                if (entry.isIntersecting) 
+                {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        const impactSection = document.querySelector('.grid-cols-1.md\\:grid-cols-3');
+        if (impactSection) 
+        {
+            observer.observe(impactSection);
+        }
+
+        // Form submission handlers
+        document.getElementById('volunteer-form').addEventListener('submit', function(e) 
+        {
+            e.preventDefault();
+            document.getElementById('volunteer-success').classList.remove('hidden');
+            this.reset();
+        });
+        document.getElementById('contact-form').addEventListener('submit', function(e) 
+        {
+            e.preventDefault();
+            document.getElementById('contact-success').classList.remove('hidden');
+            this.reset();
+        });
+
+        // Donation amount selection
+        const donationButtons = document.querySelectorAll('.donation-amount');
+        const customAmountInput = document.getElementById('custom-amount');
+        donationButtons.forEach(button => 
+        {
+            button.addEventListener('click', () => 
+            {
+                donationButtons.forEach(btn => {
+                    btn.classList.remove('bg-blue-100', 'border-blue-500');
+                });
+                button.classList.add('bg-blue-100', 'border-blue-500');
+                if (button.innerText.toLowerCase() !== 'other') 
+                {
+                    customAmountInput.value = '';
+                } 
+                else 
+                {
+                    customAmountInput.focus();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
